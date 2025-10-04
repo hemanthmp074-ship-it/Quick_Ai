@@ -34,12 +34,12 @@ const BlogTitles = () => {
               headers:{Authorization:`Bearer ${await getToken()}`}
             })
 
-            if(data.success){
-              setContent(data.content)
+            if(data.data.success){
+              setContent(data.data.content)
             }
           else{
-            console.log(data.message+"hi");
-            toast.error(data.message)
+            console.log(data.data.message+"hi");
+            toast.error(data.data.message)
           }
         }
         catch(error){
