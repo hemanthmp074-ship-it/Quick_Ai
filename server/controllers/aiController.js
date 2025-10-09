@@ -10,6 +10,10 @@ const pdfParse = require("pdf-parse");
 
 
 
+
+
+
+
 const AI = new OpenAI({
     apiKey: process.env.GEMINI_API_KEY,
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
@@ -148,7 +152,7 @@ export const removeImageBackground = async(req,res)=>{
 
   try{
     const {userId} =req.auth();
-    const {image}= req.file;
+    const image= req.file;
     const plan =req.plan;
   
 
@@ -186,7 +190,7 @@ export const removeImageObject = async(req,res)=>{
   try{
     const {userId} =req.auth();
     const {object} =req.body;
-    const {image}= req.file;
+    const image= req.file;
     const plan =req.plan;
   
 

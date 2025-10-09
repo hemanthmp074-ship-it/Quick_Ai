@@ -13,7 +13,7 @@ const WriteArticle = () => {
   const articleLength=[
     {length:800,text:'Short (500-800 words)'},
     {length:1200,text:'Medium (800-1200 words)'},
-    {length:1600,text:'short (1200+ words)'}
+    {length:1600,text:'Long (1200+ words)'}
   ]
 
       const [selectedLength,setSelectedLength] =  useState(articleLength[0]);

@@ -30,16 +30,16 @@ const BlogTitles = () => {
           try{
             setLoading(true)
             const prompt=`Generate a blog title for the keyword ${input} in the category ${selectedCategory}`
-            const data = await axios.post('/api/ai/generate-blog-title',{prompt},{
+            const {data} = await axios.post('/api/ai/generate-blog-title',{prompt},{
               headers:{Authorization:`Bearer ${await getToken()}`}
             })
 
-            if(data.data.success){
-              setContent(data.data.content)
+            if(data.success){
+              setContent(data.content)
             }
           else{
-            console.log(data.data.message+"hi");
-            toast.error(data.data.message)
+           // console.log(data.message+"hi");
+            toast.error(data.message)
           }
         }
         catch(error){

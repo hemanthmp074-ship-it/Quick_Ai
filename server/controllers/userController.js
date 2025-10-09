@@ -33,8 +33,8 @@ export const getPublishedCreations = async (req,res)=>{
 export const toggleLikeCreation = async (req,res)=>{
 
   try{
-      const {userId} =req.auth()
-      const {id} = req.body
+      const {userId} = await req.auth()
+      const {id} =  req.body
 
       const [creation] = await sql `SELECT * FROM creations WHERE id = ${id}`
 
@@ -42,13 +42,14 @@ export const toggleLikeCreation = async (req,res)=>{
         return res.json({success:false,message:"creation not found"})
       }
 
-      const currentLikes =creation.likes;
+      const currentLikes = creation.likes || []; 
+
       const userIdStr =userId.toString();
       let updatedLikes;
       let message;
 
-      if(currentLikes.includes(userId)){
-        updatedLikes =currentLikes.filter((user)=> user!=userIdStr);
+      if(currentLikes.includes(userIdStr)){
+        updatedLikes =currentLikes.filter((user)=> user!==userIdStr);
         message='Creations Unliked'
       }
       else{
@@ -56,14 +57,18 @@ export const toggleLikeCreation = async (req,res)=>{
         message = 'creation Liked'
       }
 
-      const formattedArray = `{${updatedLikes.json(',')}}`
+      const formattedArray = `{${updatedLikes.join(',')}}`
 
-      await sql `UPDATE creations SET  likes =${formattedArray}::text[] 
-      where id=${id}`;
+        await sql`
+      UPDATE creations
+      SET likes = ${updatedLikes}
+      WHERE id = ${id}
+    `;
 
        res.json({success:true,message});
   }
   catch(error){
-      res.json({success:false,message:error.message});
+       console.error(error);
+    res.status(500).json({ success: false, message: error.message });
   }
 }
